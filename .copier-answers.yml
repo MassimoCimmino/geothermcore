@@ -1,0 +1,14 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: 2026.08.14-27-g11a8d7d
+_src_path: gh:scientific-python/cookie
+backend: hatch
+docs: sphinx
+email: massimo.cimmino@polymtl.ca
+full_name: Massimo Cimmino
+license: BSD
+org: MassimoCimmino
+project_name: geothermcore
+project_short_description: Array API-compatible scientific models and numerical methods
+    for geothermal energy systems.
+url: https://github.com/MassimoCimmino/geothermcore
+vcs: true
