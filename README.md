@@ -1,31 +1,93 @@
-# geothermcore
-
-[![Actions Status][actions-badge]][actions-link]
-[![Documentation Status][rtd-badge]][rtd-link]
-
-[![PyPI version][pypi-version]][pypi-link]
-[![Conda-Forge][conda-badge]][conda-link]
-[![PyPI platforms][pypi-platforms]][pypi-link]
-
-[![GitHub Discussion][github-discussions-badge]][github-discussions-link]
-
-[![Coverage][coverage-badge]][coverage-link]
+# Geothermcore
 
 <!-- SPHINX-START -->
 
-<!-- prettier-ignore-start -->
-[actions-badge]:            https://github.com/MassimoCimmino/geothermcore/actions/workflows/ci.yml/badge.svg
-[actions-link]:             https://github.com/MassimoCimmino/geothermcore/actions
-[conda-badge]:              https://img.shields.io/conda/vn/conda-forge/geothermcore
-[conda-link]:               https://github.com/conda-forge/geothermcore-feedstock
-[github-discussions-badge]: https://img.shields.io/static/v1?label=Discussions&message=Ask&color=blue&logo=github
-[github-discussions-link]:  https://github.com/MassimoCimmino/geothermcore/discussions
-[pypi-link]:                https://pypi.org/project/geothermcore/
-[pypi-platforms]:           https://img.shields.io/pypi/pyversions/geothermcore
-[pypi-version]:             https://img.shields.io/pypi/v/geothermcore
-[rtd-badge]:                https://readthedocs.org/projects/geothermcore/badge/?version=latest
-[rtd-link]:                 https://geothermcore.readthedocs.io/en/latest/?badge=latest
-[coverage-badge]:           https://codecov.io/github/MassimoCimmino/geothermcore/branch/main/graph/badge.svg
-[coverage-link]:            https://codecov.io/github/MassimoCimmino/geothermcore
+Geothermcore is an open-source Python library for modelling geothermal energy
+systems. Its initial focus is on borehole heat exchangers, borefields and their
+hydraulic networks.
 
-<!-- prettier-ignore-end -->
+Geothermcore aims to give researchers and software developers a common set of
+physical models and correlations they can use in their own calculations.
+Applications choose how to discretize the system and solve the governing
+equations.
+
+**Development status.** The package can be installed from source. The scientific
+features described below are planned. The current package contains no public
+scientific API.
+
+<!-- SPHINX-END -->
+
+## Scientific scope
+
+The initial scope follows the steps involved in modelling a borehole heat
+exchanger and connecting it to a borefield.
+
+| Component                   | Planned capabilities                                                                                      |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Boreholes and borefields    | Represent individual boreholes and collections, transform coordinates and evaluate distances.             |
+| Pipe flow and heat transfer | Evaluate friction factors, pressure losses, convection coefficients and pipe wall thermal resistances.    |
+| Borehole cross-sections     | Apply the direct multipole method and evaluate resistance, delta-resistance and conductance matrices.     |
+| Borehole heat exchangers    | Combine geometry, materials and hydraulic connections to evaluate local thermal and hydraulic properties. |
+| Hydraulic networks          | Describe series and parallel connections, flow distribution, pressure losses and mixing at junctions.     |
+
+For example, an application could use Geothermcore to evaluate the local
+borehole thermal resistance at several depths using the fluid temperature and
+mass flow rate at each location. The application would determine the axial
+temperature distribution and the effective thermal resistance of the complete
+borehole.
+
+Geothermcore will obtain temperature-dependent fluid properties from
+[SecondaryCoolantProps](https://pypi.org/project/SecondaryCoolantProps/).
+
+## Array API support
+
+Geothermcore will use the
+[Python Array API standard](https://data-apis.org/array-api/latest/) to support
+calculations with different array libraries. The goal is to use the same
+physical models for a single borehole, a borefield or a batch of design
+alternatives.
+
+Each scientific component will document its input shapes, broadcasting rules and
+tested backends. Support for compilation, automatic differentiation and
+execution on different devices will be verified separately.
+
+## Development setup
+
+With Python 3.11 or later and [uv](https://docs.astral.sh/uv/), run the
+following commands from the root of a local checkout.
+
+```console
+uv sync --locked
+uv run --locked pytest
+```
+
+To build the documentation locally, run
+
+```console
+uvx nox --non-interactive -s docs
+```
+
+Open `docs/_build/html/index.html` in a browser to view the result.
+
+## Contributing
+
+We welcome scientific reference cases, reports of discrepancies, code,
+documentation and examples. For a proposed scientific model, please include the
+source of the formulation, its assumptions and an independent way to check the
+results.
+
+Geothermcore welcomes AI-assisted contributions. Contributors are responsible
+for reviewing and verifying their work and disclosing substantive AI assistance.
+
+See `.github/CONTRIBUTING.md` for development commands.
+
+## Citation
+
+When publishing results, identify the Geothermcore version or commit used and
+cite the original scientific publications describing the methods you apply.
+
+## License
+
+Geothermcore is distributed under the
+[BSD 3-Clause License](https://opensource.org/license/bsd-3-clause). See
+`LICENSE` for the full terms.
