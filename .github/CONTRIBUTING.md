@@ -44,6 +44,30 @@ Choose a branch name that describes your change. The sync command creates
 `.venv` and installs Geothermcore in editable mode. You can use `uv run` without
 activating the environment.
 
+### Package version
+
+Geothermcore determines its version from Git when the package is built or
+installed. The public `geothermcore.__version__` attribute reports the version
+recorded in the installed distribution metadata.
+
+An editable installation reflects changes to the Python source immediately, but
+its version metadata may become outdated after switching branches, creating
+commits or changing tags. To refresh the installed version, run
+
+```console
+uv sync --locked --reinstall-package geothermcore
+```
+
+For reproducible scientific work using a development checkout, record the Git
+commit and check for uncommitted changes.
+
+```console
+git rev-parse HEAD
+git status --short
+```
+
+Record any local modifications that affect the results.
+
 ## Python compatibility and dependencies
 
 Geothermcore requires Python 3.12 or later and initially targets CPython. The

@@ -356,6 +356,7 @@ source = { editable = "." }
 
 [package.dev-dependencies]
 dev = [
+    { name = "packaging" },
     { name = "pytest" },
     { name = "pytest-cov" },
 ]
@@ -368,6 +369,7 @@ docs = [
     { name = "sphinx-copybutton" },
 ]
 test = [
+    { name = "packaging" },
     { name = "pytest" },
     { name = "pytest-cov" },
 ]
@@ -376,6 +378,7 @@ test = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "packaging" },
     { name = "pytest", specifier = ">=9" },
     { name = "pytest-cov", specifier = ">=7" },
 ]
@@ -387,6 +390,7 @@ docs = [
     { name = "sphinx-copybutton" },
 ]
 test = [
+    { name = "packaging" },
     { name = "pytest", specifier = ">=9" },
     { name = "pytest-cov", specifier = ">=7" },
 ]

@@ -40,8 +40,9 @@ Changelog = "https://github.com/MassimoCimmino/geothermcore/releases"
 
 [dependency-groups]
 test = [
-  "pytest >=9",
-  "pytest-cov >=7",
+  "packaging",
+  "pytest>=9",
+  "pytest-cov>=7",
 ]
 dev = [
   { include-group = "test" },
@@ -57,7 +58,6 @@ docs = [
 
 [tool.hatch]
 version.source = "vcs"
-build.hooks.vcs.version-file = "src/geothermcore/_version.py"
 
 [tool.hatch.envs.default]
 dependency-groups = ["dev"]
@@ -152,7 +152,6 @@ ignore = [
 
 [tool.pylint]
 py-version = "3.12"
-ignore-paths = [".*/_version.py"]
 reports.output-format = "colorized"
 similarities.ignore-imports = "yes"
 messages_control.disable = [

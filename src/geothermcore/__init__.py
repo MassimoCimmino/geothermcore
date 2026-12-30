@@ -9,6 +9,8 @@ libraries implementing the Python Array API standard.
 
 from __future__ import annotations
 
-from ._version import version as __version__
+from importlib.metadata import version as _version
+
+__version__ = _version("geothermcore")
 
 __all__ = ["__version__"]
