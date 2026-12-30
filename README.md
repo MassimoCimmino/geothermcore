@@ -71,8 +71,6 @@ Open `docs/_build/html/index.html` in a browser to view the result.
 
 ## Contributing
 
-## Contributing
-
 We welcome scientific reference cases, reports of discrepancies, code,
 documentation and examples. For a proposed scientific model, please include the
 source of the formulation, its assumptions and an independent way to check the

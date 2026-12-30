@@ -13,17 +13,19 @@ authors:
 abstract: >-
   Geothermcore is an open-source Python library for modelling geothermal
   energy systems. Its initial focus is on borehole heat exchangers,
-  borefields and hydraulic networks. It is designed for interoperability
-  with numerical computing libraries implementing the Python Array API
-  standard.
+  borefields and their hydraulic networks. It is designed for
+  interoperability with numerical computing libraries implementing the
+  Python Array API standard.
 repository-code: "https://github.com/MassimoCimmino/geothermcore"
 license: BSD-3-Clause
 keywords:
   - geothermal energy
   - borehole heat exchangers
+  - borefields
   - ground-source heat pumps
   - heat transfer
   - fluid mechanics
+  - hydraulics
   - scientific computing
   - Python
   - Array API

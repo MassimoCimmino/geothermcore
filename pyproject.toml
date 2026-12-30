@@ -8,11 +8,22 @@ name = "geothermcore"
 authors = [
   { name = "Massimo Cimmino", email = "massimo.cimmino@polymtl.ca" },
 ]
-description = "Array API-compatible scientific models and numerical methods for geothermal energy systems."
+description = "Scientific models and numerical methods for geothermal energy systems."
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
+keywords = [
+  "geothermal energy",
+  "borehole heat exchangers",
+  "borefields",
+  "ground-source heat pumps",
+  "heat transfer",
+  "fluid mechanics",
+  "hydraulics",
+  "scientific computing",
+  "Array API",
+]
 classifiers = [
   "Development Status :: 1 - Planning",
   "Intended Audience :: Science/Research",
@@ -26,6 +37,7 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
   "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Physics",
   "Typing :: Typed",
 ]
 dynamic = ["version"]
@@ -33,6 +45,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/MassimoCimmino/geothermcore"
+Repository = "https://github.com/MassimoCimmino/geothermcore"
 "Bug Tracker" = "https://github.com/MassimoCimmino/geothermcore/issues"
 Discussions = "https://github.com/MassimoCimmino/geothermcore/discussions"
 Changelog = "https://github.com/MassimoCimmino/geothermcore/releases"
