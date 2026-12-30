@@ -1,1 +1,20 @@
-.git_archival.txt  export-subst
+# Normalize text files to LF in the repository and working tree.
+* text=auto eol=lf
+
+# Preserve version information in Git archives.
+.git_archival.txt export-subst
+
+# Images and documents.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+
+# Binary scientific data.
+*.npy binary
+*.npz binary
+*.h5 binary
+*.hdf5 binary
+*.mat binary
