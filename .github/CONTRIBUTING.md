@@ -133,16 +133,105 @@ wall resistance calculation can be checked against an independently evaluated
 analytical result. Doubling the conductivity should also halve the resistance
 for fixed geometry. The scaling check alone would miss a constant factor error.
 
+Establish reference results independently of the implementation under test.
+Suitable sources include analytical solutions, published reference cases and
+independently computed numerical solutions of sufficient accuracy.
+
 - Give the source and derivation of reference values. Cite the relevant
   publication and identify the equation or dataset when possible.
+- Document the assumptions, units, sign conventions and applicability of each
+  reference case.
 - Include limiting cases, conservation checks, symmetry or convergence tests as
-  appropriate. For a bug fix, add a test that reproduces the defect.
-- Justify absolute and relative tolerances using the numerical method, scale and
-  precision. Explain any change to a tolerance or reference result.
+  appropriate.
+- For a bug fix, add a regression test that reproduces the defect.
 - Distinguish verification of the equations from validation against physical
-  measurements. Agreement between backends alone cannot establish correctness.
+  measurements. Agreement between computational backends alone cannot establish
+  correctness.
 - If numerical predictions change, identify affected cases and quantify the
   difference for the release notes.
+
+Regression tests against existing implementations help preserve established
+behaviour. Where possible, complement them with independent verification of the
+underlying scientific formulation.
+
+When using AI tools to generate implementations and tests, independently verify
+the expected results and acceptance criteria.
+
+### Numerical tolerances
+
+Choose numerical tolerances according to the precision of the inputs, the
+conditioning of the problem, the numerical method and the accuracy of the
+reference solution.
+
+- Specify relative and absolute tolerances explicitly for approximate numerical
+  comparisons.
+- Choose absolute tolerances consistent with the units and magnitude of the
+  quantity being tested.
+- Consider behaviour near zero and at the boundaries of the applicable range.
+- Use exact comparisons for quantities that must agree exactly.
+- Explain non-obvious tolerances and justify changes to established tolerances.
+- Investigate unexpected discrepancies before relaxing acceptance criteria.
+
+Different numerical methods, data types and computational backends may require
+different tolerances. Document the reasons for any differences.
+
+## Write tests
+
+Use pytest and organize tests by scientific component, following the structure
+of the Python package where practical. Keep related analytical, regression and
+numerical verification cases together.
+
+Name test modules `test_<component>.py` and give test functions descriptive
+names that identify the behaviour or property being checked. Include type
+annotations in test functions and fixtures.
+
+Use parametrized tests for related input combinations and provide descriptive
+case identifiers where useful. Introduce shared fixtures when several tests
+require the same setup.
+
+Keep tests deterministic and independent of execution order. If a test requires
+random inputs, use a reproducible seed.
+
+### Reference data
+
+Keep small reference cases directly in the test module. For larger reference
+datasets, document their origin, generation procedure, units, numerical
+precision and applicable licence.
+
+Do not generate expected results using the implementation under test. Explain
+and review changes to stored reference results.
+
+### Array API compatibility
+
+Test scientific correctness and computational portability separately. Depending
+on the capabilities of the component, verify the following.
+
+- Compliance with the Python Array API standard.
+- Execution with each supported array library.
+- Scalar inputs, array inputs and supported broadcasting combinations.
+- Output shapes, data types and device placement.
+- Agreement between batched and individually evaluated cases.
+- Compilation, vectorization and automatic differentiation where supported.
+
+Check output shapes independently of numerical agreement. Verify derivatives
+against analytical expressions or independent numerical approximations where
+practical.
+
+Document any backend-specific limitations and explain skipped or expected
+failing tests.
+
+### Test coverage
+
+Measure statement and branch coverage. Review uncovered scientific code and
+explain significant reductions in coverage.
+
+Exercise relevant physical regimes, numerical branches, boundary conditions and
+error handling. Coverage percentages alone cannot establish scientific
+correctness.
+
+Justify explicit coverage exclusions. Avoid excluding executable scientific
+expressions or entire computational backends from coverage reporting without a
+documented reason.
 
 ## Run the checks
 
@@ -150,8 +239,21 @@ Use pytest for quick feedback during development.
 
 ```console
 uv run --locked pytest -q
-uv run --locked pytest --cov=geothermcore --cov-report=term-missing
 ```
+
+To measure statement and branch coverage, run
+
+```console
+uv run --locked pytest --cov
+```
+
+To generate an HTML coverage report, run
+
+```console
+uv run --locked pytest --cov --cov-report=html
+```
+
+Open `htmlcov/index.html` in a browser to inspect the results.
 
 Use Nox for isolated checks. Run the sessions relevant to your changes. Use
 `uvx --python 3.12 nox --list` to see all available sessions.
