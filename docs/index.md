@@ -51,13 +51,18 @@ Geothermcore is an open-source scientific software project. Contributions
 include scientific formulations, numerical verification, software development,
 documentation and executable examples.
 
+The {ref}`project-charter` describes the project's mission, scientific scope,
+architectural principles and development objectives.
+
 The source code and development activities are hosted on
 [GitHub](https://github.com/MassimoCimmino/geothermcore).
 
 ```{toctree}
-:maxdepth: 2
+:caption: Development
+:maxdepth: 1
 :hidden:
 
+development/charter
 ```
 
 ## Indices and tables
