@@ -79,8 +79,11 @@ results.
 Geothermcore welcomes AI-assisted contributions. Contributors are responsible
 for reviewing and verifying their work and disclosing substantive AI assistance.
 
-Please consult the [contribution guidelines](.github/CONTRIBUTING.md) and the
-[AI contribution policy](AI_POLICY.md) before submitting changes.
+Please consult the following documents before contributing.
+
+- [Contribution guidelines](.github/CONTRIBUTING.md)
+- [Project governance](GOVERNANCE.md)
+- [AI contribution policy](AI_POLICY.md)
 
 ## Citation
 
