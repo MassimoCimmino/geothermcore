@@ -54,6 +54,9 @@ documentation and executable examples.
 The {ref}`project-charter` describes the project's mission, scientific scope,
 architectural principles and development objectives.
 
+The {doc}`development/governance` page explains how maintainers make decisions,
+review scientific contributions and authorize releases.
+
 Geothermcore welcomes responsible use of artificial intelligence in scientific
 software development. The {doc}`development/ai-policy` establishes expectations
 for contributor responsibility, scientific verification and disclosure.
@@ -79,6 +82,7 @@ models, correlations and numerical methods used in your work.
 :hidden:
 
 development/charter
+development/governance
 development/ai-policy
 ```
 
