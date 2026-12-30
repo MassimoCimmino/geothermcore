@@ -53,7 +53,7 @@ execution on different devices will be verified separately.
 
 ## Development setup
 
-With Python 3.11 or later and [uv](https://docs.astral.sh/uv/), run the
+With Python 3.12 or later and [uv](https://docs.astral.sh/uv/), run the
 following commands from the root of a local checkout.
 
 ```console

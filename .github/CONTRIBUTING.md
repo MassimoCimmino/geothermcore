@@ -44,9 +44,43 @@ Choose a branch name that describes your change. The sync command creates
 `.venv` and installs Geothermcore in editable mode. You can use `uv run` without
 activating the environment.
 
-Keep dependency changes separate from unrelated edits. If a dependency change is
-part of the agreed task, update `pyproject.toml`, regenerate `uv.lock` with
-`uv lock` and review both files together.
+## Python compatibility and dependencies
+
+Geothermcore requires Python 3.12 or later and initially targets CPython. The
+project reviews its minimum supported Python version annually, taking guidance
+from [Scientific Python SPEC 0](https://scientific-python.org/specs/spec-0000/).
+
+New contributions must remain compatible with the minimum supported Python
+version.
+
+### Runtime dependencies
+
+Keep runtime dependencies to a minimum. Each new dependency should have a clear
+scientific or technical justification.
+
+When proposing a dependency, consider its maintenance status, licence, numerical
+reliability, supported platforms and compatibility with the Python Array API
+standard where applicable.
+
+Declare all direct dependencies explicitly. Choose minimum versions based on the
+features required and compatibility testing. Avoid upper version limits unless a
+known incompatibility requires one.
+
+Keep backend-specific dependencies optional wherever practical. Preserve the
+ability to use scientific functionality with different array libraries.
+
+### Development dependencies
+
+Declare testing, documentation and other development dependencies separately
+from runtime dependencies.
+
+The repository includes a `uv.lock` file to support reproducible development
+environments. The dependency ranges declared in `pyproject.toml` determine the
+installation requirements for downstream users.
+
+Keep dependency changes separate from unrelated edits. When changing
+dependencies, update `pyproject.toml`, regenerate `uv.lock` with `uv lock` and
+review both files together.
 
 ## Implement a scientific change
 
