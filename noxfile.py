@@ -4,7 +4,7 @@
 # dependencies = ["nox>=2025.2.9"]
 # ///
 
-"""Nox runner."""
+"""Development and verification sessions for Geothermcore."""
 
 from __future__ import annotations
 
@@ -23,9 +23,7 @@ nox.options.default_venv_backend = "uv|virtualenv"
 
 @nox.session
 def lint(session: nox.Session) -> None:
-    """
-    Run the linter.
-    """
+    """Run repository quality checks with prek."""
     session.install("prek")
     session.run(
         "prek", "run", "--all-files", "--show-diff-on-failure", *session.posargs
@@ -34,20 +32,14 @@ def lint(session: nox.Session) -> None:
 
 @nox.session
 def pylint(session: nox.Session) -> None:
-    """
-    Run Pylint.
-    """
-    # This needs to be installed into the package environment, and is slower
-    # than a pre-commit check
+    """Run Pylint against the installed package."""
     session.install("-e.", "pylint>=3.2")
     session.run("pylint", "geothermcore", *session.posargs)
 
 
 @nox.session
 def tests(session: nox.Session) -> None:
-    """
-    Run the unit and regular tests.
-    """
+    """Run the test suite in an isolated environment."""
     test_deps = nox.project.dependency_groups(PROJECT, "test")
     session.install("-e.", *test_deps)
     session.run("pytest", *session.posargs)
@@ -55,10 +47,11 @@ def tests(session: nox.Session) -> None:
 
 @nox.session(reuse_venv=True, default=False)
 def docs(session: nox.Session) -> None:
-    """
-    Build the docs. Pass --non-interactive to avoid serving. First positional argument is the target directory.
-    """
+    """Build the documentation and optionally start a live preview.
 
+    Pass --non-interactive to build without starting the preview server.
+    The first positional argument specifies the output directory.
+    """
     doc_deps = nox.project.dependency_groups(PROJECT, "docs")
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -71,8 +64,8 @@ def docs(session: nox.Session) -> None:
     session.install("-e.", *doc_deps, "sphinx-autobuild")
 
     shared_args = (
-        "-n",  # nitpicky mode
-        "-T",  # full tracebacks
+        "-n",  # Enable nitpicky mode.
+        "-T",  # Show full tracebacks.
         f"-b={args.builder}",
         "docs",
         args.output or f"docs/_build/{args.builder}",
@@ -87,10 +80,7 @@ def docs(session: nox.Session) -> None:
 
 @nox.session(default=False)
 def build_api_docs(session: nox.Session) -> None:
-    """
-    Build (regenerate) API docs.
-    """
-
+    """Generate API documentation source files."""
     session.install("sphinx")
     session.run(
         "sphinx-apidoc",
@@ -105,10 +95,7 @@ def build_api_docs(session: nox.Session) -> None:
 
 @nox.session(default=False)
 def build(session: nox.Session) -> None:
-    """
-    Build an SDist and wheel.
-    """
-
+    """Build the source distribution and wheel."""
     build_path = DIR.joinpath("build")
     if build_path.exists():
         shutil.rmtree(build_path)
