@@ -39,6 +39,9 @@ borehole.
 Geothermcore will obtain temperature-dependent fluid properties from
 [SecondaryCoolantProps](https://pypi.org/project/SecondaryCoolantProps/).
 
+The [project charter](docs/development/charter.md) describes the scientific
+objectives, scope boundaries and development principles in greater detail.
+
 ## Array API support
 
 Geothermcore will use the

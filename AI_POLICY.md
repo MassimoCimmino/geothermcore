@@ -75,11 +75,11 @@ publications and other external deliverables may require additional disclosure.
 ## Licensing and provenance
 
 Contributors must have the rights and permissions necessary to submit all
-material under the project's license. This includes material generated, adapted
+material under the project's licence. This includes material generated, adapted
 or retrieved with AI assistance.
 
 Contributors must preserve applicable copyright notices, attribution
-requirements and license conditions. They should identify the origin of existing
+requirements and licence conditions. They should identify the origin of existing
 scientific and software implementations incorporated into their work.
 
 ## Confidentiality

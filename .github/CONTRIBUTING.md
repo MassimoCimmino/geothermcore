@@ -102,9 +102,13 @@ The repository includes a `uv.lock` file to support reproducible development
 environments. The dependency ranges declared in `pyproject.toml` determine the
 installation requirements for downstream users.
 
-Keep dependency changes separate from unrelated edits. When changing
-dependencies, update `pyproject.toml`, regenerate `uv.lock` with `uv lock` and
-review both files together.
+Keep dependency changes separate from unrelated edits. When changing declared
+dependency requirements, update `pyproject.toml`, regenerate `uv.lock` with
+`uv lock` and review both files together.
+
+Updates to resolved dependency versions may change only `uv.lock` when the
+existing requirements remain appropriate. Review the resulting changes and
+verify that the test suite passes.
 
 ## Implement a scientific change
 
