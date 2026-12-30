@@ -51,16 +51,13 @@ Geothermcore is an open-source scientific software project. Contributions
 include scientific formulations, numerical verification, software development,
 documentation and executable examples.
 
-The following documents describe the project and its development practices.
-
-- {ref}`project-charter` — Scientific objectives, scope and architectural
-  principles.
-- {doc}`development/governance` — Project leadership, decision-making and
-  contribution acceptance.
-- {doc}`development/contributing` — Development environment, scientific
-  requirements, testing and contribution workflow.
-- {doc}`development/ai-policy` — Responsible use of artificial intelligence,
-  human oversight and disclosure requirements.
+- {ref}`project-charter` — Scientific objectives and scope.
+- {doc}`development/governance` — Project leadership and decision-making.
+- {doc}`development/contributing` — Development workflow and verification
+  requirements.
+- {doc}`development/ai-policy` — Responsible use of artificial intelligence.
+- {doc}`development/code-of-conduct` — Community standards and participation.
+- {doc}`development/security` — Private vulnerability reporting.
 
 The source code and development activities are hosted on
 [GitHub](https://github.com/MassimoCimmino/geothermcore).
@@ -86,6 +83,8 @@ development/charter
 development/governance
 development/contributing
 development/ai-policy
+development/code-of-conduct
+development/security
 ```
 
 ## Indices and tables

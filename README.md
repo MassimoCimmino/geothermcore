@@ -71,6 +71,8 @@ Open `docs/_build/html/index.html` in a browser to view the result.
 
 ## Contributing
 
+## Contributing
+
 We welcome scientific reference cases, reports of discrepancies, code,
 documentation and examples. For a proposed scientific model, please include the
 source of the formulation, its assumptions and an independent way to check the
@@ -84,6 +86,12 @@ Please consult the following documents before contributing.
 - [Contribution guidelines](.github/CONTRIBUTING.md)
 - [Project governance](GOVERNANCE.md)
 - [AI contribution policy](AI_POLICY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Security
+
+Please report suspected security vulnerabilities privately, following the
+instructions in the [security policy](SECURITY.md).
 
 ## Citation
 
