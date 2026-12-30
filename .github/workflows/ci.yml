@@ -4,88 +4,182 @@ on:
   workflow_dispatch:
   pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # Many color libraries just need this variable to be set to any value.
-  # Set it to 3 to support 8-bit color graphics (256 colors per channel)
-  # for libraries that care about the value set.
-  FORCE_COLOR: 3
-
 jobs:
-  lint:
-    name: Format
+  quality:
+    name: Code quality
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
 
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: "3.x"
+          python-version: "3.12"
+          enable-cache: false
 
-      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Run repository checks and Pylint
+        run: uvx --python 3.12 nox -s lint pylint
 
-      - uses: j178/prek-action@v2
-
-      - name: Run Pylint
-        run: uvx nox -s pylint -- --output-format=github
-
-  checks:
-    name: Check Python ${{ matrix.python-version }} on ${{ matrix.runs-on }}
-    runs-on: ${{ matrix.runs-on }}
+  tests:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.12", "3.14"]
-        runs-on: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
-
+        include:
+          - os: ubuntu-latest
+            python: "3.12"
+            coverage: true
+          - os: ubuntu-latest
+            python: "3.13"
+          - os: ubuntu-latest
+            python: "3.14"
+          - os: ubuntu-latest
+            python: "3.15"
+          - os: windows-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.15"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
 
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: ${{ matrix.python-version }}
-          allow-prereleases: true
+          python-version: ${{ matrix.python }}
+          enable-cache: false
 
-      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install locked environment
+        run: uv sync --locked
 
-      - name: Install package
-        run: uv sync
+      - name: Run tests
+        if: ${{ !matrix.coverage }}
+        run: uv run --locked pytest --durations=20
 
-      - name: Test package
-        run: >-
-          uv run pytest -ra --cov --cov-report=xml --cov-report=term
-          --durations=20
+      - name: Run tests with branch coverage
+        if: matrix.coverage
+        run:
+          uv run --locked pytest --cov --cov-report=term-missing
+          --cov-report=xml --durations=20
 
-      - name: Upload coverage report
-        uses: codecov/codecov-action@v7
+      - name: Save coverage report
+        if: matrix.coverage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: error
+          retention-days: 7
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.14"
+          enable-cache: false
+
+      - name: Build HTML with warnings treated as errors
+        run: uvx --python 3.14 nox --non-interactive -s docs -- -W -E -a
+
+  dist:
+    name: Build and inspect distributions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: hynek/build-and-inspect-python-package@67230f7b8410ae0052b39c1efc89d89fff43ff10 # v3.0.2
+        with:
+          artifact-name: Packages
+
+  wheel:
+    name: Installed wheel on Python 3.15
+    needs: dist
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.15"
+          enable-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Packages
+          path: ${{ runner.temp }}/packages
+
+      - name: Install wheel with independently resolved test dependencies
+        run: |
+          uv venv "$RUNNER_TEMP/wheel-env"
+          uv pip install --python "$RUNNER_TEMP/wheel-env/bin/python" --group test "$RUNNER_TEMP"/packages/*.whl
+
+      - name: Verify import location and run tests
+        run: |
+          python_exe="$RUNNER_TEMP/wheel-env/bin/python"
+          "$python_exe" -I - <<'PY'
+          from pathlib import Path
+          from sysconfig import get_path
+
+          import geothermcore
+
+          source = Path(geothermcore.__file__).resolve()
+          print(geothermcore.__version__, source)
+          assert source.is_relative_to(Path(get_path("purelib")).resolve())
+          PY
+          "$python_exe" -I -m pytest --durations=20
 
   pass:
+    name: CI passed
     if: always()
-    needs: [lint, checks]
-    runs-on: ubuntu-slim
+    needs: [quality, tests, docs, dist, wheel]
+    runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Decide whether the needed jobs succeeded or failed
-        uses: re-actors/alls-green@release/v1
-        with:
-          jobs: ${{ toJSON(needs) }}
+      - name: Require every job to succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            [[ "$result" == "success" ]] || exit 1
+          done
+          [[ -n "$RESULTS" ]]
