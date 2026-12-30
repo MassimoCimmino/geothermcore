@@ -69,7 +69,11 @@ env-vars.PYTHONWARNDEFAULTENCODING = "1"
 
 [tool.pytest]
 minversion = "9.0"
-addopts = ["-ra", "--showlocals"]
+addopts = [
+  "-ra",
+  "--showlocals",
+  "--import-mode=importlib",
+]
 strict = true
 filterwarnings = [
   "error",
@@ -80,12 +84,14 @@ testpaths = [
 ]
 
 
-[tool.coverage]
-run.source = ["geothermcore"]
-report.exclude_also = [
-  '\.\.\.',
-  'if typing.TYPE_CHECKING:',
-]
+[tool.coverage.run]
+branch = true
+source = ["geothermcore"]
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
+
 
 [tool.mypy]
 files = ["src", "tests"]
@@ -94,13 +100,6 @@ warn_unused_configs = true
 strict = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
 warn_unreachable = true
-disallow_untyped_defs = false
-disallow_incomplete_defs = false
-
-[[tool.mypy.overrides]]
-module = "geothermcore.*"
-disallow_untyped_defs = true
-disallow_incomplete_defs = true
 
 
 [tool.ruff]
