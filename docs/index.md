@@ -54,6 +54,10 @@ documentation and executable examples.
 The {ref}`project-charter` describes the project's mission, scientific scope,
 architectural principles and development objectives.
 
+Geothermcore welcomes responsible use of artificial intelligence in scientific
+software development. The {doc}`development/ai-policy` establishes expectations
+for contributor responsibility, scientific verification and disclosure.
+
 The source code and development activities are hosted on
 [GitHub](https://github.com/MassimoCimmino/geothermcore).
 
@@ -75,6 +79,7 @@ models, correlations and numerical methods used in your work.
 :hidden:
 
 development/charter
+development/ai-policy
 ```
 
 ## Indices and tables
