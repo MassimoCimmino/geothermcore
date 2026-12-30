@@ -83,11 +83,16 @@ See `.github/CONTRIBUTING.md` for development commands.
 
 ## Citation
 
-When publishing results, identify the Geothermcore version or commit used and
-cite the original scientific publications describing the methods you apply.
+If you use Geothermcore in your research, please cite the software and identify
+the version or Git commit used in your calculations.
+
+Citation metadata is available in [CITATION.cff](CITATION.cff).
+
+Please also cite the original scientific publications describing the physical
+models, correlations and numerical methods used in your work.
 
 ## License
 
-Geothermcore is distributed under the
-[BSD 3-Clause License](https://opensource.org/license/bsd-3-clause). See
-`LICENSE` for the full terms.
+Geothermcore is distributed under the [BSD 3-Clause License](LICENSE).
+
+Copyright © 2026 Massimo Cimmino.

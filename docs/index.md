@@ -57,6 +57,18 @@ architectural principles and development objectives.
 The source code and development activities are hosted on
 [GitHub](https://github.com/MassimoCimmino/geothermcore).
 
+## Citation
+
+If you use Geothermcore in your research, please cite the software and identify
+the version or Git commit used in your calculations.
+
+Citation metadata is available in the project's
+[CITATION.cff](https://github.com/MassimoCimmino/geothermcore/blob/main/CITATION.cff)
+file.
+
+Please also cite the original scientific publications describing the physical
+models, correlations and numerical methods used in your work.
+
 ```{toctree}
 :caption: Development
 :maxdepth: 1

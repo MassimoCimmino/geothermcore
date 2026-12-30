@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  If you use Geothermcore in your research, please cite the software
+  and identify the version or Git commit used. Please also cite the
+  original publications describing the scientific methods you apply.
+type: software
+title: Geothermcore
+authors:
+  - family-names: Cimmino
+    given-names: Massimo
+    affiliation: Polytechnique Montréal
+    orcid: "https://orcid.org/0000-0002-9981-9926"
+abstract: >-
+  Geothermcore is an open-source Python library for modelling geothermal
+  energy systems. Its initial focus is on borehole heat exchangers,
+  borefields and hydraulic networks. It is designed for interoperability
+  with numerical computing libraries implementing the Python Array API
+  standard.
+repository-code: "https://github.com/MassimoCimmino/geothermcore"
+license: BSD-3-Clause
+keywords:
+  - geothermal energy
+  - borehole heat exchangers
+  - ground-source heat pumps
+  - heat transfer
+  - fluid mechanics
+  - scientific computing
+  - Python
+  - Array API
