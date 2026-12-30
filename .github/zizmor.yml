@@ -1,7 +1,6 @@
-# Configuration for zizmor (https://docs.zizmor.sh)
+# Require full commit SHAs for external GitHub Actions and reusable workflows.
 rules:
   unpinned-uses:
     config:
-      # Feel free to switch to hash pinning, then this can be removed.
       policies:
-        "*": ref-pin
+        "*": hash-pin
