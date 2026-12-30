@@ -3,7 +3,7 @@ from __future__ import annotations
 import importlib.metadata
 from typing import Any
 
-project = "geothermcore"
+project = "Geothermcore"
 copyright = "2026, Massimo Cimmino"
 author = "Massimo Cimmino"
 version = release = importlib.metadata.version("geothermcore")
@@ -28,6 +28,7 @@ exclude_patterns = [
     ".venv",
 ]
 
+html_title = project
 html_theme = "furo"
 
 html_theme_options: dict[str, Any] = {
@@ -49,7 +50,9 @@ html_theme_options: dict[str, Any] = {
 }
 
 myst_enable_extensions = [
+    "amsmath",
     "colon_fence",
+    "dollarmath",
 ]
 
 intersphinx_mapping = {
