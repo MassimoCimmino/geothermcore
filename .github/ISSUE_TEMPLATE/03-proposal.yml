@@ -1,0 +1,53 @@
+name: Feature or scientific model
+description:
+  Discuss a new model, public interface or change to numerical behaviour.
+body:
+  - type: markdown
+    attributes:
+      value:
+        Use only material you can share publicly. For suspected vulnerabilities,
+        follow the [private reporting
+        instructions](https://github.com/MassimoCimmino/geothermcore/blob/main/SECURITY.md).
+  - type: textarea
+    id: need
+    attributes:
+      label: Use case
+      description:
+        What calculation or task should be possible? Describe the current
+        limitation and intended users.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed change and decisions
+      description:
+        Outline the interface or behaviour. Identify alternatives, compatibility
+        implications and decisions for the maintainers.
+    validations:
+      required: true
+  - type: textarea
+    id: science
+    attributes:
+      label: Scientific basis
+      description:
+        For scientific work, cite the formulation and describe assumptions,
+        validity limits, units, shapes and expected effects on predictions.
+    validations:
+      required: false
+  - type: textarea
+    id: checks
+    attributes:
+      label: How could we verify it?
+      description:
+        Suggest an independent result, analytical limit, conservation check or
+        other acceptance test. Identify unknowns.
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value:
+        If AI contributed substantively, describe the tools, models and versions
+        when available, their role and your verification in the relevant field
+        above. See the [AI
+        policy](https://github.com/MassimoCimmino/geothermcore/blob/main/AI_POLICY.md).
