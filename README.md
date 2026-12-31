@@ -64,10 +64,12 @@ uv sync --locked
 uv run --locked pytest
 ```
 
-To build the documentation locally, run
+The library supports Python 3.12 and later. The documentation dependencies
+require Python 3.13 or later. To build the documentation locally with the
+project's standard Python 3.14 environment, run
 
 ```console
-uvx nox --non-interactive -s docs
+uvx --python 3.14 nox --non-interactive -s docs
 ```
 
 Open `docs/_build/html/index.html` in a browser to view the result.

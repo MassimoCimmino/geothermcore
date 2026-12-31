@@ -285,14 +285,19 @@ Include an executable example for new public functionality where practical.
 Verify scientific references and distinguish computed results from expected
 outcomes.
 
+The documentation dependencies require Python 3.13 or later. Both Nox
+documentation sessions use Python 3.14, matching CI and Read the Docs. You can
+develop and test the library on Python 3.12 without installing the documentation
+dependencies.
+
 To build the documentation with warnings treated as errors, run
 
 ```console
-uvx --python 3.12 nox --non-interactive -s docs -- -W -E -a
+uvx --python 3.14 nox --non-interactive -s docs -- -W -E -a
 ```
 
 Open `docs/_build/html/index.html` to inspect the result. For a live preview,
-run `uvx --python 3.12 nox -s docs` and stop the server with Ctrl+C.
+run `uvx --python 3.14 nox -s docs` and stop the server with Ctrl+C.
 
 Edit this guide in `.github/CONTRIBUTING.md`. The documentation includes that
 file directly.

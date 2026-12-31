@@ -45,7 +45,7 @@ def tests(session: nox.Session) -> None:
     session.run("pytest", *session.posargs)
 
 
-@nox.session(reuse_venv=True, default=False)
+@nox.session(python="3.14", reuse_venv=True, default=False)
 def docs(session: nox.Session) -> None:
     """Build the documentation and optionally start a live preview.
 
@@ -78,10 +78,11 @@ def docs(session: nox.Session) -> None:
         session.run("sphinx-build", "--keep-going", *shared_args)
 
 
-@nox.session(default=False)
+@nox.session(python="3.14", default=False)
 def build_api_docs(session: nox.Session) -> None:
     """Generate API documentation source files."""
-    session.install("sphinx")
+    doc_deps = nox.project.dependency_groups(PROJECT, "docs")
+    session.install(*doc_deps)
     session.run(
         "sphinx-apidoc",
         "-o",
