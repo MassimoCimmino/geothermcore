@@ -45,6 +45,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/MassimoCimmino/geothermcore"
+Documentation = "https://geothermcore.readthedocs.io/"
 Repository = "https://github.com/MassimoCimmino/geothermcore"
 "Bug Tracker" = "https://github.com/MassimoCimmino/geothermcore/issues"
 Discussions = "https://github.com/MassimoCimmino/geothermcore/discussions"
