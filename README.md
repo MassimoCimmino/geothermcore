@@ -1,5 +1,8 @@
 # Geothermcore
 
+[![CI](https://github.com/MassimoCimmino/geothermcore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MassimoCimmino/geothermcore/actions/workflows/ci.yml)
+[![Documentation](https://readthedocs.org/projects/geothermcore/badge/?version=latest)](https://geothermcore.readthedocs.io/)
+
 <!-- SPHINX-START -->
 
 Geothermcore is an open-source Python library for modelling geothermal energy
@@ -16,6 +19,9 @@ features described below are planned. The current package contains no public
 scientific API.
 
 <!-- SPHINX-END -->
+
+The [Geothermcore documentation](https://geothermcore.readthedocs.io/) describes
+the scientific scope, development principles and contribution guidelines.
 
 ## Scientific scope
 

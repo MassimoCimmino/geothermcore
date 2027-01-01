@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.metadata
+import os
 from typing import Any
 
 project = "Geothermcore"
@@ -30,6 +31,7 @@ exclude_patterns = [
 
 html_title = project
 html_theme = "furo"
+html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
 
 html_theme_options: dict[str, Any] = {
     "footer_icons": [
