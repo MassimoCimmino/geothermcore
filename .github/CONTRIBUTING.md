@@ -299,6 +299,13 @@ uvx --python 3.14 nox --non-interactive -s docs -- -W -E -a
 Open `docs/_build/html/index.html` to inspect the result. For a live preview,
 run `uvx --python 3.14 nox -s docs` and stop the server with Ctrl+C.
 
+Read the Docs publishes the
+[development documentation](https://geothermcore.readthedocs.io/en/latest/) from
+`main` and builds a documentation preview for each pull request. Use the preview
+link in the pull request to inspect the rendered pages, including equations,
+figures, tables and cross-references. Review the underlying source and verify
+scientific and numerical changes independently.
+
 Edit this guide in `.github/CONTRIBUTING.md`. The documentation includes that
 file directly.
 
