@@ -302,6 +302,34 @@ run `uvx --python 3.14 nox -s docs` and stop the server with Ctrl+C.
 Edit this guide in `.github/CONTRIBUTING.md`. The documentation includes that
 file directly.
 
+## Work with the protected branch
+
+The default branch (`main`) is protected. All changes, including documentation
+and maintenance changes, must go through a pull request. Develop on a separate
+branch and keep it up to date with `main`.
+
+The repository requires a linear commit history and uses squash merging. Choose
+a descriptive pull request title because it becomes the commit title on `main`.
+
+Before merging a pull request:
+
+- Verify that the branch is up to date with `main`.
+- Verify that the required `CI passed` check succeeds.
+- Review the changes and address outstanding feedback.
+- Resolve all review conversations.
+
+The `CI passed` check combines the results of the mandatory continuous
+integration jobs. When adding a mandatory job to the CI workflow, include it in
+the dependencies of the aggregate job so that its result is enforced by branch
+protection.
+
+The current governance model allows the lead maintainer to merge a pull request
+without an additional approving review. All contributions remain subject to the
+project's scientific verification, testing and review requirements.
+
+After merging, synchronize your local `main` branch and remove development
+branches that are no longer needed.
+
 ## Submit a pull request
 
 Keep each pull request small enough for a reviewer to assess the changes and
