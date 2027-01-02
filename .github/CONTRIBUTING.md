@@ -112,6 +112,11 @@ verify that the test suite passes.
 
 ## Implement a scientific change
 
+Consult the
+[scientific development guide](../docs/development/scientific-development.md)
+for guidance on connecting the mathematical formulation, implementation,
+verification and documentation.
+
 Keep the implementation close to the documented formulation. Use descriptive
 names, type annotations and comments that explain physical assumptions or
 numerical choices. Document public functions with NumPy-style docstrings.

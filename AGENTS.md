@@ -13,6 +13,9 @@ Distinguish implemented functionality from planned capabilities.
   [governance](GOVERNANCE.md) and [AI policy](AI_POLICY.md). Use
   [pyproject.toml](pyproject.toml) and [noxfile.py](noxfile.py) for the current
   package requirements and development commands.
+- Follow the
+  [scientific development guide](docs/development/scientific-development.md)
+  when implementing or reviewing a scientific component.
 - For a new scientific model, public API change or change to numerical
   behaviour, start with an issue. When asked to draft one, use the appropriate
   [issue form](.github/ISSUE_TEMPLATE/). Include the scientific motivation,

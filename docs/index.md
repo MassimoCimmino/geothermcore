@@ -52,6 +52,8 @@ include scientific formulations, numerical verification, software development,
 documentation and executable examples.
 
 - {ref}`project-charter` — Scientific objectives and scope.
+- {doc}`development/scientific-development` — From a physical model to a
+  verified implementation.
 - {doc}`development/governance` — Project leadership and decision-making.
 - {doc}`development/contributing` — Development workflow and verification
   requirements.
@@ -80,6 +82,7 @@ models, correlations and numerical methods used in your work.
 :hidden:
 
 development/charter
+development/scientific-development
 development/governance
 development/contributing
 development/ai-policy
